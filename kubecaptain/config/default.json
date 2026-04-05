@@ -1,0 +1,26 @@
+{
+  "server": {
+    "port": 8080,
+    "host": "0.0.0.0"
+  },
+  "clusters": [],
+  "gitops": {
+    "enabled": false,
+    "repo_url": "",
+    "branch": "main",
+    "path": "manifests",
+    "sync_interval": "5m"
+  },
+  "features": {
+    "multi_cluster": true,
+    "helm_charts": true,
+    "resource_editor": true,
+    "terminal": true,
+    "port_forward": true,
+    "events": true
+  },
+  "auth": {
+    "enabled": false,
+    "provider": "basic"
+  }
+}

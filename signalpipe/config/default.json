@@ -1,0 +1,40 @@
+{
+  "server": {
+    "grpc_port": 4317,
+    "http_port": 4318,
+    "ui_port": 9090
+  },
+  "pipelines": {
+    "metrics": {
+      "enabled": true,
+      "destinations": []
+    },
+    "logs": {
+      "enabled": true,
+      "destinations": []
+    },
+    "traces": {
+      "enabled": true,
+      "destinations": []
+    }
+  },
+  "processors": {
+    "batch": {
+      "enabled": true,
+      "timeout": "5s",
+      "max_size": 8192
+    },
+    "filter": {
+      "enabled": false,
+      "rules": []
+    },
+    "transform": {
+      "enabled": false,
+      "rules": []
+    }
+  },
+  "health_check": {
+    "enabled": true,
+    "port": 13133
+  }
+}

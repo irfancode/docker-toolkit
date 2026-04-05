@@ -1,0 +1,14 @@
+{
+  "name": "kubecaptain",
+  "version": "1.0.0",
+  "description": "KubeCaptain - Lightweight Kubernetes management",
+  "main": "app/server.js",
+  "scripts": {
+    "start": "node app/server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "@kubernetes/client-node": "^0.20.0",
+    "js-yaml": "^4.1.0"
+  }
+}

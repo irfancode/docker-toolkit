@@ -1,0 +1,22 @@
+{
+  "server": {
+    "api_port": 3100,
+    "ui_port": 3101
+  },
+  "storage": {
+    "path": "/data/logs",
+    "retention_days": 7,
+    "max_size_gb": 10,
+    "compression": true
+  },
+  "inputs": {
+    "docker_logs": true,
+    "docker_socket": "/var/run/docker.sock",
+    "syslog_port": 5514,
+    "http_port": 3100
+  },
+  "indexing": {
+    "enabled": true,
+    "full_text": true
+  }
+}

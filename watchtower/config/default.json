@@ -1,0 +1,29 @@
+{
+  "collector": {
+    "scrape_interval": "15s",
+    "metrics_port": 9090,
+    "dashboard_port": 3000
+  },
+  "targets": {
+    "docker_socket": "/var/run/docker.sock",
+    "filter_mode": "all",
+    "include_labels": []
+  },
+  "metrics": {
+    "cpu": true,
+    "memory": true,
+    "network": true,
+    "disk_io": true,
+    "container_events": true,
+    "health_checks": true
+  },
+  "storage": {
+    "retention_days": 7,
+    "path": "/data/metrics"
+  },
+  "alerts": {
+    "enabled": false,
+    "webhook_url": "",
+    "rules": []
+  }
+}

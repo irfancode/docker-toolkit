@@ -1,0 +1,22 @@
+{
+  "redis": {
+    "port": 6379,
+    "bind": "0.0.0.0",
+    "maxmemory": "256mb",
+    "maxmemory_policy": "allkeys-lru",
+    "requirepass": ""
+  },
+  "ui": {
+    "port": 8080,
+    "auth_enabled": false
+  },
+  "persistence": {
+    "mode": "rdb",
+    "save_rules": ["900 1", "300 10", "60 10000"],
+    "aof_enabled": false
+  },
+  "monitoring": {
+    "enabled": true,
+    "slowlog_threshold_ms": 10
+  }
+}

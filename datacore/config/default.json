@@ -1,0 +1,29 @@
+{
+  "database": {
+    "name": "appdb",
+    "port": 5432,
+    "max_connections": 100,
+    "shared_buffers": "256MB",
+    "work_mem": "4MB",
+    "maintenance_work_mem": "64MB",
+    "effective_cache_size": "1GB"
+  },
+  "backup": {
+    "enabled": true,
+    "schedule": "0 2 * * *",
+    "retention_days": 7,
+    "path": "/data/backups",
+    "compression": true
+  },
+  "monitoring": {
+    "enabled": true,
+    "port": 9187,
+    "slow_query_log": true,
+    "slow_query_threshold_ms": 1000
+  },
+  "security": {
+    "ssl": false,
+    "password_encryption": "scram-sha-256",
+    "connection_limit_per_user": 20
+  }
+}

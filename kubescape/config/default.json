@@ -1,0 +1,24 @@
+{
+  "server": {
+    "port": 8080,
+    "host": "0.0.0.0"
+  },
+  "kubernetes": {
+    "kubeconfig": "/root/.kube/config",
+    "in_cluster": true,
+    "namespace": "all"
+  },
+  "features": {
+    "pod_viewer": true,
+    "deployment_manager": true,
+    "service_map": true,
+    "log_viewer": true,
+    "resource_usage": true,
+    "event_stream": true
+  },
+  "auth": {
+    "enabled": false,
+    "username": "",
+    "password": ""
+  }
+}

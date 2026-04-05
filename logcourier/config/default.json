@@ -1,0 +1,24 @@
+{
+  "server": {
+    "forward_port": 24224,
+    "ui_port": 8080
+  },
+  "inputs": {
+    "docker_logs": true,
+    "docker_socket": "/var/run/docker.sock",
+    "fluent_forward": true,
+    "syslog": false,
+    "http": true
+  },
+  "outputs": [],
+  "buffer": {
+    "max_size": 10000,
+    "flush_interval_seconds": 5,
+    "retry_max": 3,
+    "retry_delay_seconds": 10
+  },
+  "filters": {
+    "exclude_patterns": [],
+    "include_patterns": []
+  }
+}
