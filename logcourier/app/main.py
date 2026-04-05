@@ -78,7 +78,7 @@ services:
       driver: fluentd
       options:
         fluentd-address: logcourier:24224
-        tag: "{{.Name}}"
+        tag: "{{ '{{' }}.Name{{ '}}' }}"
             </pre>
         </div>
     </div>

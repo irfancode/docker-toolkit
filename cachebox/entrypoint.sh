@@ -17,12 +17,25 @@ echo "  Eviction Policy:  ${EVICTION_POLICY}"
 echo "  Persistence:      ${PERSISTENCE}"
 echo "=========================================="
 
-# Apply auto-tuning
-sed -i "s/maxmemory .*/maxmemory ${MAX_MEMORY}/" /usr/local/etc/redis/redis.conf
-sed -i "s/maxmemory-policy .*/maxmemory-policy ${EVICTION_POLICY}/" /usr/local/etc/redis/redis.conf
+# Create or update redis config
+CONF_FILE="/usr/local/etc/redis/redis.conf"
+mkdir -p /usr/local/etc/redis
+if [ -f "$CONF_FILE" ]; then
+    sed -i "s/maxmemory .*/maxmemory ${MAX_MEMORY}/" "$CONF_FILE"
+    sed -i "s/maxmemory-policy .*/maxmemory-policy ${EVICTION_POLICY}/" "$CONF_FILE"
+else
+    echo "bind 0.0.0.0" > "$CONF_FILE"
+    echo "port ${REDIS_PORT}" >> "$CONF_FILE"
+    echo "maxmemory ${MAX_MEMORY}" >> "$CONF_FILE"
+    echo "maxmemory-policy ${EVICTION_POLICY}" >> "$CONF_FILE"
+    echo "dir /data" >> "$CONF_FILE"
+    echo "save 900 1" >> "$CONF_FILE"
+    echo "save 300 10" >> "$CONF_FILE"
+    echo "save 60 10000" >> "$CONF_FILE"
+fi
 
 # Start Redis in background
-redis-server /usr/local/etc/redis/redis.conf &
+redis-server "$CONF_FILE" &
 REDIS_PID=$!
 
 # Start management UI
