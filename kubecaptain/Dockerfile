@@ -9,7 +9,7 @@ WORKDIR /app
 RUN apk add --no-cache curl bash
 
 COPY package*.json ./
-RUN npm ci --only=production
+RUN npm install --omit=dev
 
 COPY app/ ./app/
 COPY config/ /etc/kubecaptain/

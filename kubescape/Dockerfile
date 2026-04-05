@@ -7,7 +7,7 @@ LABEL version="1.0.0"
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm ci --only=production
+RUN npm install --omit=dev
 
 COPY app/ ./app/
 COPY config/ /etc/kubescape/
